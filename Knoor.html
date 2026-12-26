@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kingdom of Noor | مملكة النور</title>
+  <meta name="description" content="പ്രകാശത്തിന്റെ സാമ്രാജ്യം — ഇസ്‌ലാമിക് വിജ്ഞാനത്തിന്റെ ഡിജിറ്റൽ മ്യൂസിയം">
+  <meta name="author" content="Khalifa Al-Noor">
+  <meta name="theme-color" content="#0a1f14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpolygon points='100,10 173,55 173,145 100,190 27,145 27,55' fill='%230a1f14' stroke='%23d4af37' stroke-width='5'/%3E%3Cpolygon points='100,30 155,65 155,135 100,170 45,135 45,65' fill='%230d3b2e' stroke='%23d4af37' stroke-width='2'/%3E%3Ctext x='100' y='115' font-family='serif' font-size='55' font-weight='700' fill='%23d4af37' text-anchor='middle'%3EKA%3C/text%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==================== വേരിയബിളുകൾ ==================== */
+    :root {
+      --night: #0a1f14;
+      --deep: #06180f;
+      --forest: #0d3b2e;
+      --gold: #d4af37;
+      --gold-dark: #b8860b;
+      --gold-light: #e8c95a;
+      --cream: #f5f0e0;
+      --silver: #c0c0c0;
+      --emerald: #1a5c3a;
+    }
+
+    /* ==================== അടിസ്ഥാനം ==================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
+      background: var(--night);
+      color: var(--cream);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ==================== ഹെഡർ ==================== */
+    .site-header {
+      background: linear-gradient(135deg, var(--deep), var(--forest));
+      border-bottom: 3px solid var(--gold);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-text {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.95rem;
+      opacity: 0.85;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .nav a:hover {
+      opacity: 1;
+      color: var(--gold);
+    }
+
+    .nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ==================== ഹീറോ ==================== */
+    .hero {
+      background: radial-gradient(circle at center, var(--forest), var(--night), var(--deep));
+      padding: 6rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 3px solid var(--gold);
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero::before {
+      content: '👑';
+      position: absolute;
+      font-size: 25rem;
+      opacity: 0.03;
+      top: -80px;
+      right: -60px;
+      transform: rotate(15deg);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '☪';
+      position: absolute;
+      font-size: 20rem;
+      opacity: 0.03;
+      bottom: -80px;
+      left: -40px;
+      pointer-events: none;
+    }
+
+    /* ==================== നക്ഷത്രം ഉദിക്കുന്ന ഇഫക്റ്റ് ==================== */
+    .star-rise {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      margin-bottom: 2rem;
+      animation: starRise 3s ease-out forwards;
+    }
+
+    @keyframes starRise {
+      0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.3);
+      }
+      50% {
+        opacity: 1;
+        transform: translateY(0) scale(0.9);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .star-svg {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.8));
+      animation: starShine 4s ease-in-out infinite;
+    }
+
+    @keyframes starShine {
+      0%, 100% { filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.8)); }
+      50% { filter: drop-shadow(0 0 35px rgba(212, 175, 55, 1)); }
+    }
+
+    .star-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.4) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: 1;
+      animation: glowPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(0.8);
+      }
+      50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+      }
+    }
+
+    .star-rays {
+      animation: raysFadeIn 4s ease-in-out infinite;
+      transform-origin: 50px 50px;
+    }
+
+    @keyframes raysFadeIn {
+      0%, 100% { opacity: 0.3; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* ==================== ഹീറോ ഉള്ളടക്കം ==================== */
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+      animation: fadeIn 2s ease-in 1.5s both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero .arabic {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      color: var(--gold);
+      direction: rtl;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 7vw, 4rem);
+      color: var(--cream);
+      margin-bottom: 1rem;
+      letter-spacing: 3px;
+      font-weight: 700;
+    }
+
+    .crown-divider {
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin: 1.5rem 0;
+      letter-spacing: 1rem;
+    }
+
+    .tagline {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--silver);
+      margin-bottom: 2rem;
+    }
+
+    .founder-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--gold);
+      padding: 0.7rem 1.5rem;
+      border-radius: 50px;
+      backdrop-filter: blur(4px);
+      transition: all 0.3s;
+    }
+
+    .founder-badge:hover {
+      background: rgba(212, 175, 55, 0.2);
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+    }
+
+    .founder-badge .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      opacity: 0.85;
+    }
+
+    .founder-badge .name {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    /* ==================== പശ്ചാത്തല നക്ഷത്രങ്ങൾ ==================== */
+    .bg-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0.6;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 0.9; }
+    }
+
+    /* ==================== കണ്ടെയ്നർ ==================== */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .section-title {
+      text-align: center;
+      color: var(--gold);
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      margin-bottom: 3rem;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 2px;
+    }
+
+    .section-title::after {
+      content: '✦';
+      display: block;
+      color: var(--gold);
+      margin-top: 0.5rem;
+      font-size: 1.2rem;
+      opacity: 0.7;
+    }
+
+    /* ==================== വിഭാഗങ്ങൾ ==================== */
+    .categories-section {
+      background: var(--deep);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: linear-gradient(135deg, var(--forest), var(--emerald));
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-decoration: none;
+      color: var(--cream);
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      display: block;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--gold);
+      box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card .icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .card h3 {
+      color: var(--gold);
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .card p {
+      color: var(--silver);
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .loading {
+      text-align: center;
+      color: var(--silver);
+      grid-column: 1 / -1;
+    }
+
+    /* ==================== ഇന്നത്തെ ആയത്ത് ==================== */
+    .today-verse {
+      background: linear-gradient(135deg, var(--night), var(--deep));
+      border-top: 3px solid var(--gold);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .verse-card {
+      background: rgba(13, 59, 46, 0.5);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s;
+    }
+
+    .verse-card:hover {
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+    }
+
+    .arabic-large {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      color: var(--gold);
+      direction: rtl;
+      line-height: 2;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+    }
+
+    .translation {
+      font-size: 1.1rem;
+      color: var(--cream);
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .reference {
+      color: var(--gold);
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* ==================== സ്ഥാപകൻ ==================== */
+    .founder-section {
+      background: linear-gradient(135deg, var(--forest), var(--night));
+    }
+
+    .founder-card {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+      color: var(--cream);
+      background: rgba(6, 24, 15, 0.6);
+      padding: 3rem 2rem;
+      border-radius: 20px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.15);
+    }
+
+    .founder-avatar {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 1.5rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+      animation: pulse 3s ease-in-out infinite;
+      padding: 15px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 30px rgba(212, 175, 55, 0.6); }
+      50% { box-shadow: 0 0 50px rgba(212, 175, 55, 0.9); }
+    }
+
+    .founder-role {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .founder-name {
+      font-size: 1.8rem;
+      margin-bottom: 0.3rem;
+      color: var(--cream);
+    }
+
+    .founder-name-en {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      opacity: 0.7;
+      letter-spacing: 1.5px;
+      color: var(--silver);
+    }
+
+    .divider {
+      color: var(--gold);
+      font-size: 1.2rem;
+      margin: 1.5rem 0;
+      letter-spacing: 1rem;
+      opacity: 0.6;
+    }
+
+    .arabic-verse {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.2rem, 3vw, 1.6rem);
+      color: var(--gold);
+      direction: rtl;
+      margin-bottom: 1rem;
+      line-height: 2;
+      text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .verse-translation {
+      font-size: 1rem;
+      color: var(--cream);
+      opacity: 0.9;
+      margin-bottom: 0.5rem;
+    }
+
+    .verse-ref {
+      font-size: 0.85rem;
+      color: var(--gold);
+      opacity: 0.8;
+      margin-bottom: 1rem;
+    }
+
+    .founder-mission {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      line-height: 1.8;
+      font-style: italic;
+      color: var(--gold-light);
+      border-left: 3px solid var(--gold);
+      border-right: 3px solid var(--gold);
+      padding: 1.5rem 1rem;
+      margin: 1.5rem 0;
+      background: rgba(212, 175, 55, 0.05);
+      border-radius: 8px;
+    }
+
+    .sadaqah-badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      margin-top: 1rem;
+    }
+
+    /* ==================== ഫൂട്ടർ ==================== */
+    .site-footer {
+      background: var(--deep);
+      border-top: 4px solid var(--gold);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .arabic-small {
+      font-family: 'Amiri', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      direction: rtl;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-brand {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-tagline {
+      color: var(--silver);
+      font-size: 0.9rem;
+      opacity: 0.8;
+      margin-bottom: 1rem;
+    }
+
+    .footer-divider {
+      color: var(--gold);
+      font-size: 1rem;
+      margin: 1rem 0;
+      opacity: 0.5;
+    }
+
+    .footer-founding {
+      color: var(--cream);
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-copyright {
+      color: var(--silver);
+      font-size: 0.85rem;
+      opacity: 0.7;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-sadaqah {
+      color: var(--gold);
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .gold {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ==================== മൊബൈൽ ==================== */
+    @media (max-width: 768px) {
+      .site-header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+
+      .nav {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 4rem 1.5rem;
+        min-height: auto;
+      }
+
+      .container {
+        padding: 3rem 1.5rem;
+      }
+
+      .founder-card {
+        padding: 2rem 1.5rem;
+      }
+
+      .crown-divider {
+        letter-spacing: 0.5rem;
+      }
+
+      .star-rise {
+        width: 110px;
+        height: 110px;
+      }
+
+      .star-glow {
+        width: 180px;
+        height: 180px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 1.5rem 1rem;
+      }
+
+      .founder-badge {
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+
+      .star-rise {
+        width: 90px;
+        height: 90px;
+      }
+    }
+
+    /* ==================== Reduce Motion ==================== */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== ഹെഡർ ==================== -->
+  <header class="site-header">
+    <div class="logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="46" height="46">
+        <polygon points="100,10 173,55 173,145 100,190 27,145 27,55" fill="#0a1f14" stroke="#d4af37" stroke-width="5"/>
+        <polygon points="100,30 155,65 155,135 100,170 45,135 45,65" fill="#0d3b2e" stroke="#d4af37" stroke-width="2"/>
+        <text x="100" y="115" font-family="serif" font-size="55" font-weight="700" fill="#d4af37" text-anchor="middle" letter-spacing="3">KA</text>
+        <circle cx="100" cy="22" r="3" fill="#d4af37"/>
+        <circle cx="165" cy="58" r="3" fill="#d4af37"/>
+        <circle cx="165" cy="142" r="3" fill="#d4af37"/>
+        <circle cx="100" cy="178" r="3" fill="#d4af37"/>
+        <circle cx="35" cy="142" r="3" fill="#d4af37"/>
+        <circle cx="35" cy="58" r="3" fill="#d4af37"/>
+      </svg>
+      <span class="logo-text">Kingdom of Noor</span>
+    </div>
+    <nav class="nav">
+      <a href="#home">ഹോം</a>
+      <a href="#categories">വിഭാഗങ്ങൾ</a>
+      <a href="#founder">സ്ഥാപകൻ</a>
+    </nav>
+  </header>
+
+  <!-- ==================== ഹീറോ ==================== -->
+  <section class="hero" id="home">
+    
+    <!-- പശ്ചാത്തല നക്ഷത്രങ്ങൾ -->
+    <div class="bg-stars" id="bgStars"></div>
+
+    <!-- നക്ഷത്രം ഉദിക്കുന്ന ഇഫക്റ്റ് -->
+    <div class="star-rise">
+      <div class="star-glow"></div>
+      <svg class="star-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+        <!-- കിരണങ്ങൾ -->
+        <g class="star-rays" opacity="0">
+          <line x1="50" y1="5" x2="50" y2="20" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+          <line x1="50" y1="80" x2="50" y2="95" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+          <line x1="5" y1="50" x2="20" y2="50" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+          <line x1="80" y1="50" x2="95" y2="50" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+          <line x1="18" y1="18" x2="28" y2="28" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+          <line x1="72" y1="72" x2="82" y2="82" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+          <line x1="82" y1="18" x2="72" y2="28" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+          <line x1="28" y1="72" x2="18" y2="82" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <!-- നക്ഷത്രം -->
+        <polygon class="star-body" 
+                 points="50,25 56,44 75,44 60,56 66,75 50,63 34,75 40,56 25,44 44,44" 
+                 fill="#d4af37" 
+                 stroke="#e8c95a" 
+                 stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <div class="arabic">مملكة النور</div>
+      <h1>Kingdom of Noor</h1>
+      <div class="crown-divider">✦ 👑 ✦</div>
+      <p class="tagline">പ്രകാശത്തിന്റെ സാമ്രാജ്യം</p>
+      <div class="founder-badge">
+        <span class="label">Founded by</span>
+        <span class="name">Khalifa Al-Noor</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== വിഭാഗങ്ങൾ ==================== -->
+  <section class="categories-section" id="categories">
+    <div class="container">
+      <h2 class="section-title">വിഭാഗങ്ങൾ</h2>
+      <div id="categories" class="grid">
+        <p class="loading">ലോഡ് ചെയ്യുന്നു...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ഇന്നത്തെ ആയത്ത് ==================== -->
+  <section class="today-verse">
+    <div class="container">
+      <h2 class="section-title">✨ ഇന്നത്തെ ആയത്ത്</h2>
+      <div class="verse-card">
+        <div class="arabic-large">اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ</div>
+        <p class="translation">"അല്ലാഹു ആകാശങ്ങളുടെയും ഭൂമിയുടെയും പ്രകാശമാണ്"</p>
+        <div class="reference">— ഖുർആൻ 24:35 (സൂറ അൻ-നൂർ)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== സ്ഥാപകൻ ==================== -->
+  <section class="founder-section" id="founder">
+    <div class="container">
+      <h2 class="section-title">സ്ഥാപകൻ</h2>
+      <div class="founder-card">
+        <div class="founder-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="60" height="60">
+            <!-- ചന്ദ്രക്കല -->
+            <path d="M 62 20 
+                     A 32 32 0 1 0 62 80 
+                     A 26 26 0 1 1 62 20 Z" 
+                  fill="#d4af37" 
+                  stroke="#0a1f14" 
+                  stroke-width="1.5"/>
+            <!-- നക്ഷത്രം -->
+            <polygon points="72,44 75,52 83,52 77,57 79,65 72,60 65,65 67,57 61,52 69,52" 
+                     fill="#d4af37" 
+                     stroke="#0a1f14" 
+                     stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="founder-role">സ്ഥാപകൻ</div>
+        <h3 class="founder-name">ഖലീഫ അൽനൂർ</h3>
+        <div class="founder-name-en">Khalifa Al-Noor</div>
+
+        <div class="divider">✦</div>
+
+        <div class="arabic-verse">لَا نُرِيدُ مِنْكُمْ جَزَاءً وَلَا شُكُورًا</div>
+        <div class="verse-translation">
+          "നിങ്ങളിൽ നിന്ന് നാം പ്രതിഫലമോ നന്ദിയോ ആഗ്രഹിക്കുന്നില്ല."
+        </div>
+        <div class="verse-ref">— ഖുർആൻ 76:9</div>
+
+        <div class="divider">✦</div>
+
+        <blockquote class="founder-mission">
+          നാം ആരിൽ നിന്നും ഒന്നും ആഗ്രഹിക്കുന്നില്ല —<br>
+          നമ്മുടെ റബ്ബിന്റെ കരുണ മാത്രം.
+        </blockquote>
+
+        <div class="sadaqah-badge">🤲 സദഖ ജാരിയ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ഫൂട്ടർ ==================== -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="arabic-small">مملكة النور</div>
+      <div class="footer-brand">KINGDOM OF NOOR</div>
+      <p class="footer-tagline">പ്രകാശത്തിന്റെ സാമ്രാജ്യം</p>
+      <div class="footer-divider">✦</div>
+      <p class="footer-founding">Founded by <span class="gold">Khalifa Al-Noor</span></p>
+      <p class="footer-copyright">© 2025 Kingdom of Noor</p>
+      <p class="footer-sadaqah">🤲 ഈ സൈറ്റ് ഒരു സദഖ ജാരിയ ആണ്</p>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== വിഭാഗങ്ങളുടെ ലിസ്റ്റ് ====================
+    const CATEGORIES = [
+      // ഇസ്‌ലാമിന്റെ അഞ്ച് സ്തംഭങ്ങൾ
+      { id: 'shahada', name: 'ശഹാദത്ത്',      icon: '🗣️' },
+      { id: 'prayer',  name: 'സലാത്ത്',       icon: '🕌' },
+      { id: 'zakat',   name: 'സകാത്ത്',       icon: '💎' },
+      { id: 'fasting', name: 'സൗം',           icon: '🌙' },
+      { id: 'hajj',    name: 'ഹജ്ജ്',          icon: '🕋' },
+      
+      // മറ്റ് വിഭാഗങ്ങൾ
+      { id: 'quran',   name: 'ഖുർആൻ',        icon: '📖' },
+      { id: 'hadith',  name: 'ഹദീസ്',         icon: '📜' },
+      { id: 'dua',     name: 'ദുആകൾ',        icon: '🤲' },
+      { id: 'books',   name: 'പുസ്തകങ്ങൾ',   icon: '📚' },
+      { id: 'audio',   name: 'ഓഡിയോ',        icon: '🎧' },
+      { id: 'video',   name: 'വീഡിയോ',       icon: '🎬' },
+      { id: 'notes',   name: 'പഠനക്കുറിപ്പുകൾ', icon: '📝' },
+    ];
+
+    // ==================== വിഭാഗങ്ങൾ റെൻഡർ ചെയ്യുക ====================
+    function renderCategories() {
+      const container = document.getElementById('categories');
+      container.innerHTML = '';
+
+      CATEGORIES.forEach(cat => {
+        const card = document.createElement('a');
+        card.href = `category.html?id=${cat.id}`;
+        card.className = 'card';
+        card.innerHTML = `
+          <span class="icon">${cat.icon}</span>
+          <h3>${cat.name}</h3>
+          <p>പ്രവേശിക്കുക →</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // ==================== പശ്ചാത്തല നക്ഷത്രങ്ങൾ ====================
+    function createBgStars() {
+      const container = document.getElementById('bgStars');
+      const count = 30;
+
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('div');
+        star.className = 'bg-star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        star.style.animationDuration = (2 + Math.random() * 3) + 's';
+
+        // ചില നക്ഷത്രങ്ങൾ വലുത്
+        if (Math.random() > 0.7) {
+          star.style.width = '3px';
+          star.style.height = '3px';
+        }
+
+        container.appendChild(star);
+      }
+    }
+
+    // ==================== പേജ് ലോഡ് ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategories();
+      createBgStars();
+    });
+  </script>
+
+</body>
+</html>
